@@ -37,7 +37,7 @@ You: "Look at this image" ──►  Text-only model (no vision)
 
 2. **Declare the dependency** in `$DSH_HOME/profiles/web/package.json`:
    ```json
-   "@deepseek-ai/dsh-tool-see-image": "file:plugins/dsh-tool-see-image"
+   "dsh-tool-see-image": "file:plugins/dsh-tool-see-image"
    ```
    Then run `pnpm install` (creates a junction to the source under
    `profiles/node_modules`).
@@ -46,7 +46,7 @@ You: "Look at this image" ──►  Text-only model (no vision)
    ```yaml
    - insert:
        - id: tool-see-image
-         name: '@deepseek-ai/dsh-tool-see-image'
+         name: 'dsh-tool-see-image'
          config:
            baseURL: https://open.bigmodel.cn/api/paas/v4
            apiKeyEnv: ZHIPU_API_KEY
@@ -90,7 +90,7 @@ config:
 ## Uninstall / rollback
 
 1. Remove the `- insert: ... tool-see-image ...` block from `cordis.patch.yml`;
-2. Remove the junction: `Remove-Item profiles\node_modules\@deepseek-ai\dsh-tool-see-image`;
+2. Remove the junction: `Remove-Item profiles\node_modules\dsh-tool-see-image`;
 3. Remove that line from `profiles/web/package.json` dependencies;
 4. Restart `dsh web`.
 
