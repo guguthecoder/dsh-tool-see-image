@@ -38,6 +38,9 @@
     "url": "https://github.com/gugu123a/dsh-tool-see-image/issues"
   },
   "homepage": "https://github.com/gugu123a/dsh-tool-see-image#readme",
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" }
+  },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
     "@deepseek-ai/dsh-tools": "^0.1.0-rc.6"
