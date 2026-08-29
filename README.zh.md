@@ -108,7 +108,7 @@ config:
 tools + 本插件），验证行激活且 `see_image` 进入工具注册表。运行：
 
 ```powershell
-set DSH_CHECKOUT=<你的 dsh 安装根目录，含 node_modules/@deepseek-ai>
+$env:DSH_CHECKOUT="<你的 dsh 安装根目录，含 node_modules/@deepseek-ai>"
 node test/mount-test.mjs
 ```
 
@@ -128,6 +128,7 @@ symlink），测试结束自动清理，无本机路径硬编码。
 让你能直接在聊天框**粘贴图片**并自动转成文字：
 
 ```powershell
+$env:DSH_CHECKOUT="<你的 dsh 安装根目录，含 node_modules/@deepseek-ai>"
 node scripts/patch-dsh-image-relay.mjs          # 应用（幂等，自动备份）
 node scripts/patch-dsh-image-relay.mjs --check  # 检查状态
 node scripts/patch-dsh-image-relay.mjs --revert # 回滚
@@ -139,7 +140,9 @@ pm2 restart dsh-web                              # 重启后硬刷新浏览器
 - DeepSeek 收到的是 GLM-4V-Flash 生成的 `【图片：...】` 描述而非原始像素；
 - 相同图片命中本地缓存（`~/.dsh/cache/image-relay/`），失败 8 秒内优雅降级。
 
-需要 `ZHIPU_API_KEY`。**注意：`npx` 升级 dsh 后需重新运行脚本**——npm 缓存刷新会丢失补丁。
+需要 `ZHIPU_API_KEY`。图片缓存本身使用可移植的
+`~/.dsh/cache/image-relay/`；只有 DSH 安装根目录需要显式设置。
+**注意：`npx` 升级 dsh 后需重新运行脚本**——npm 缓存刷新会丢失补丁。
 
 ## License
 

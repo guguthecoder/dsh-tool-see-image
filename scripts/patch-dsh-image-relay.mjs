@@ -23,8 +23,12 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-// ── 目标文件（从 npx 缓存解析，兼容 DSH_CHECKOUT 覆盖）──
-const checkout = process.env.DSH_CHECKOUT ?? "D:/npm-cache/_npx/1e7f6d9597241db0";
+// ── 目标文件（DSH 安装位置因用户和包管理器而异，必须显式提供）──
+const checkout = process.env.DSH_CHECKOUT;
+if (!checkout) {
+	console.error("请设置 DSH_CHECKOUT，指向含 node_modules/@deepseek-ai 的 dsh 安装根目录");
+	process.exit(1);
+}
 const APIPROXY = join(checkout, "node_modules/@deepseek-ai/dsh-host-apiproxy/lib/index.js");
 
 // ── 补丁标记（注入到文件里，用于幂等判断）──
