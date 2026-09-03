@@ -1,17 +1,50 @@
-# dsh-tool-see-image
+<div align="center">
 
-> [English](README.md) | 中文
+# 👁️ dsh-tool-see-image
+
+**给你的文本模型装上眼睛。**  
+`see_image` 把图片发给一个可配置的视觉模型（默认智谱 GLM-4V-Flash，免费），
+再把它的文字描述转发回你的 DeepSeek Harness 会话。
 
 [![npm version](https://img.shields.io/npm/v/dsh-tool-see-image)](https://www.npmjs.com/package/dsh-tool-see-image)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-tool-see-image)](https://www.npmjs.com/package/dsh-tool-see-image)
 [![npm license](https://img.shields.io/npm/l/dsh-tool-see-image)](https://www.npmjs.com/package/dsh-tool-see-image)
 [![CI](https://github.com/gugu123a/dsh-tool-see-image/actions/workflows/test.yml/badge.svg)](https://github.com/gugu123a/dsh-tool-see-image/actions/workflows/test.yml)
+[![Awesome](https://img.shields.io/badge/awesome--deepseek--harness--plugins-Featured-brightgreen)](https://github.com/search?q=awesome-deepseek-harness-plugins&type=repositories)
 
-让**没有视觉能力的文本模型**（如 deepseek-v4-flash）也能"看图"：把图片文件通过
-`see_image` 工具发给一个可配置的**视觉模型**（默认智谱 GLM-4V-Flash，免费），
-视觉模型看完后用文字转述回来，文本模型再把它原样汇报给你。
+> ### 🎖️ 已入选社区 **awesome-deepseek-harness-plugins** 列表。
 
-## 工作原理
+</div>
+
+---
+
+## ✨ 为什么
+
+DSH 默认的**纯文本模型**（如 `deepseek-v4-flash`）**无法看图**。本插件通过一个小而免费的视觉模型给它装上眼睛——
+不需要本地 GPU、不需要图片编辑、不需要改动你的模型。
+
+## 🚀 特性
+
+- **`see_image` 工具** —— 传一个图片路径 + 一个问题，得到一段文字描述。
+- **视觉模型可切换** —— 任意 OpenAI 兼容的 `/chat/completions` 端点（默认智谱 GLM-4V-Flash，或 SiliconFlow / Qwen2.5-VL 等）。
+- **沙箱感知** —— 通过 `ctx.fs` 读取，遵循 DSH 的沙箱 / 观察策略。
+- **附赠粘贴转文字** —— 一个补丁脚本，让你在聊天框直接粘贴图片并自动转成文字。
+
+## 📚 目录
+
+- [工作原理](#工作原理)
+- [安装（DSH web profile）](#安装dsh-web-profile)
+- [配置项](#配置项cordispatchyml-的-tool-see-image-行)
+- [卸载 / 回滚](#卸载--回滚)
+- [实现要点](#实现要点供学习插件开发)
+- [回归测试](#回归测试)
+- [实测记录](#实测记录)
+- [粘贴图片自动转文字](#粘贴图片自动转文字附带功能)
+- [License](#license)
+
+---
+
+## 🔍 工作原理
 
 ```
 你: "看看这张图"  ──►  文本模型 (无视觉)
@@ -28,7 +61,9 @@
                      文本模型 ──► 汇报给你
 ```
 
-## 安装（DSH web profile）
+---
+
+## 📦 安装（DSH web profile）
 
 1. **拷贝插件**：把本仓库放进你的 profile 目录，例如
    `$DSH_HOME/profiles/web/plugins/dsh-tool-see-image/`
@@ -64,7 +99,9 @@
    请用 see_image 看一下 path/to/your/image.png
    ```
 
-## 配置项（cordis.patch.yml 的 tool-see-image 行）
+---
+
+## ⚙️ 配置项（cordis.patch.yml 的 tool-see-image 行）
 
 | 键 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -85,14 +122,18 @@ config:
   model: Qwen/Qwen2.5-VL-32B-Instruct
 ```
 
-## 卸载 / 回滚
+---
+
+## 🗑️ 卸载 / 回滚
 
 1. 删掉 `cordis.patch.yml` 里的 `- insert: ... tool-see-image ...` 段；
 2. 删掉 junction：`Remove-Item profiles\node_modules\@deepseek-ai\dsh-tool-see-image`；
 3. 删掉 `profiles/web/package.json` dependencies 里那一行；
 4. 重启 `dsh web`。
 
-## 实现要点（供学习插件开发）
+---
+
+## 🧠 实现要点（供学习插件开发）
 
 - 导出 `{ name, inject, Config, apply }`，与所有 DSH 工具插件同构；
 - `inject: ["tools", "fs"]`：工具注册表 + 沙箱化文件服务都是 Host 全局服务；
@@ -102,7 +143,9 @@ config:
   （`required: false` 会被 defineTool 拒绝）；
 - 网络请求带超时与 `exec.signal` 取消；错误信息面向模型可读。
 
-## 回归测试
+---
+
+## 🧪 回归测试
 
 `test/mount-test.mjs`：用真实 Cordis Loader 挂载本插件行（timer + system-prompt +
 tools + 本插件），验证行激活且 `see_image` 进入工具注册表。运行：
@@ -116,13 +159,17 @@ node test/mount-test.mjs
 脚本会自动把插件临时链接进 checkout 的 node_modules（Windows junction / 其它平台
 symlink），测试结束自动清理，无本机路径硬编码。
 
-## 实测记录
+---
+
+## 📝 实测记录
 
 - 2026-08-13：真实 Key + `triz-workflow.png`（DSH Web GUI 截图）→ HTTP 200，约 6.8s，
   准确识别界面文字（搜索框/MCP 设置/Fetch/Filesystem/Sequential-Thinking）。
 - 踩坑：glm-4v-flash 的 `max_tokens` 上限 1024（默认 2048 会 400，已修正默认值）。
 
-## 粘贴图片自动转文字（附带功能）
+---
+
+## 📋 粘贴图片自动转文字（附带功能）
 
 除了 `see_image` 工具（按**路径**看图），本仓库还附带一个**补丁脚本**，
 让你能直接在聊天框**粘贴图片**并自动转成文字：
@@ -144,6 +191,8 @@ pm2 restart dsh-web                              # 重启后硬刷新浏览器
 `~/.dsh/cache/image-relay/`；只有 DSH 安装根目录需要显式设置。
 **注意：`npx` 升级 dsh 后需重新运行脚本**——npm 缓存刷新会丢失补丁。
 
-## License
+---
 
-MIT
+## 📄 License
+
+[MIT](LICENSE)
