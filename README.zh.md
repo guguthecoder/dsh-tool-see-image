@@ -10,7 +10,7 @@
 [![npm downloads](https://img.shields.io/npm/dm/dsh-tool-see-image)](https://www.npmjs.com/package/dsh-tool-see-image)
 [![npm license](https://img.shields.io/npm/l/dsh-tool-see-image)](https://www.npmjs.com/package/dsh-tool-see-image)
 [![CI](https://github.com/gugu123a/dsh-tool-see-image/actions/workflows/test.yml/badge.svg)](https://github.com/gugu123a/dsh-tool-see-image/actions/workflows/test.yml)
-[![Awesome](https://img.shields.io/badge/awesome--deepseek--harness--plugins-Featured-brightgreen)](https://github.com/search?q=awesome-deepseek-harness-plugins&type=repositories)
+[![Awesome](https://img.shields.io/badge/awesome--deepseek--harness--plugins-Featured-brightgreen)](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
 
 > ### 🎖️ 已入选社区 **awesome-deepseek-harness-plugins** 列表。
 
@@ -71,7 +71,7 @@ DSH 默认的**纯文本模型**（如 `deepseek-v4-flash`）**无法看图**。
 
 2. **声明依赖**：在 `$DSH_HOME/profiles/web/package.json` 的 `dependencies` 中加入：
    ```json
-   "@deepseek-ai/dsh-tool-see-image": "file:plugins/dsh-tool-see-image"
+   "dsh-tool-see-image": "file:plugins/dsh-tool-see-image"
    ```
    然后 `pnpm install`（会在 `profiles/node_modules` 下生成指向源码的 junction 链接）。
 
@@ -79,7 +79,7 @@ DSH 默认的**纯文本模型**（如 `deepseek-v4-flash`）**无法看图**。
    ```yaml
    - insert:
        - id: tool-see-image
-         name: '@deepseek-ai/dsh-tool-see-image'
+         name: 'dsh-tool-see-image'
          config:
            baseURL: https://open.bigmodel.cn/api/paas/v4
            apiKeyEnv: ZHIPU_API_KEY
